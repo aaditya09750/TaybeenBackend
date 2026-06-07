@@ -1,0 +1,75 @@
+name: Deploy Taybeen Backend
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Hostinger VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Execute Deploy Script on VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          timeout: 60s
+          command_timeout: 30m
+          script_stop: true
+          script: |
+            # Exit immediately if any command fails
+            set -e
+
+            # Navigate to project directory
+            cd /var/www/backend
+            echo "Connected to VPS for Backend Deployment"
+
+            # Pull the latest code
+            git fetch origin
+            git reset --hard origin/main
+            echo "Git pull completed"
+
+            # Source environmental files to ensure node, pnpm, and pm2 are in the PATH
+            for profile in "$HOME/.bashrc" "$HOME/.profile" "$HOME/.bash_profile"; do
+              if [ -f "$profile" ]; then
+                source "$profile"
+              fi
+            done
+
+            # Load NVM environment
+            export NVM_DIR="$HOME/.nvm"
+            if [ -s "$NVM_DIR/nvm.sh" ]; then
+              . "$NVM_DIR/nvm.sh"
+            fi
+
+            # Export default path locations for pnpm and PM2 in case they are not in the standard SSH PATH
+            export PATH="$HOME/.local/share/pnpm:$PATH"
+            export PATH="$HOME/.npm-global/bin:$PATH"
+            export PATH="/usr/local/bin:$PATH"
+
+            # Verify tool versions
+            node -v
+            pnpm -v
+            pm2 -v
+
+            # Install dependencies
+            pnpm install --frozen-lockfile
+            echo "Dependencies installed"
+
+            # Build the NestJS application
+            pnpm build
+            echo "Build successful"
+
+            # Restart the PM2 process for the backend
+            pm2 restart taybeen-backend
+            echo "PM2 restart successful"
+
+            echo "Deployment completed for api.taybeen.com"
