@@ -1,19 +1,22 @@
-<!-- markdownlint-disable MD013 MD033 -->
-
 # System Architecture
 
 This document provides a detailed overview of the system architecture, routing pipelines, data flow sequences, database collection structures, and architectural boundaries for the Taybeen Backend API.
+
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
 
 ---
 
 ## 1. System Context Diagram
 
-The NestJS backend acts as the central orchestrator of business logic, database operations, and external services for the Taybeen ecosystem:
+The NestJS backend (`https://api.taybeen.com/api/v1`) acts as the central orchestrator of business logic, database operations, and external services for the Taybeen ecosystem:
 
 ```mermaid
 flowchart TD
-    Storefront([Storefront Client<br/>taybeen-frontend]) -->|Customer public APIs| API[NestJS Backend API<br/>taybeen-backend-module1]
-    AdminPortal([Admin Panel UI<br/>admin-taybeen]) -->|Admin restricted JWT APIs| API
+    Storefront([Storefront Client<br/>taybeen.com]) -->|Customer public APIs| API[NestJS Backend API<br/>api.taybeen.com/api/v1]
+    AdminPortal([Admin Panel UI<br/>admin.taybeen.com]) -->|Admin restricted JWT APIs| API
     API --> MongoDB[(MongoDB Databases)]
     API --> Cloudinary[Cloudinary Media Hosting]
     API --> SMTP[SMTP Email Server]

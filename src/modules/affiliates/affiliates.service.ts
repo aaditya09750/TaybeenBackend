@@ -234,7 +234,6 @@ export class AffiliatesService {
       (c) => c && c !== "Not generated" && c !== "-"
     );
 
-    // Dynamic aggregation over orders for this affiliate
     const stats = await this.orderModel.aggregate([
       { $match: { couponCode: { $in: codes }, status: { $ne: "Cancelled" } } },
       {
@@ -251,11 +250,9 @@ export class AffiliatesService {
     const avgOrderValue =
       totalOrders > 0 ? Math.round((totalRevenue / totalOrders) * 100) / 100 : 0;
 
-    // Dynamic commission calculation based on actual orders
     const commissionRate = affiliate.commissionRate ?? 10;
     const totalCommission = Math.round(totalRevenue * (commissionRate / 100) * 100) / 100;
 
-    // Active codes count
     const activeCodesCount = affiliate.couponStatus === CouponStatus.Active ? 1 : 0;
 
     return {

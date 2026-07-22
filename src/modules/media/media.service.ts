@@ -27,10 +27,8 @@ export class MediaService {
 
   async uploadImage(file: Express.Multer.File): Promise<UploadResult> {
     try {
-      // Optimize image and convert to WebP using sharp (quality: 80)
       const webpBuffer = await sharp(file.buffer).webp({ quality: 80 }).toBuffer();
 
-      // Upload the optimized buffer directly to Cloudinary using a stream
       return new Promise<UploadResult>((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
           {
@@ -57,7 +55,6 @@ export class MediaService {
           }
         );
 
-        // Pipe optimized buffer into Cloudinary upload stream
         Readable.from(webpBuffer).pipe(uploadStream);
       });
     } catch (error) {

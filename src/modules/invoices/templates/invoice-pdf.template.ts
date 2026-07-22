@@ -52,14 +52,12 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
       doc.on("end", () => resolve(Buffer.concat(chunks)));
       doc.on("error", (err: Error) => reject(err));
 
-      // Brand Palette
-      const primaryColor = "#4A5E28"; // Olive Green
-      const secondaryColor = "#5A3E2B"; // Brown text
-      const mutedColor = "#8D7F75"; // Muted brown/gray
-      const tableHeaderBg = "#FDF2D6"; // Light cream/gold
-      const borderColor = "#EAE4D8"; // Thin border line
+      const primaryColor = "#4A5E28";
+      const secondaryColor = "#5A3E2B";
+      const mutedColor = "#8D7F75";
+      const tableHeaderBg = "#FDF2D6";
+      const borderColor = "#EAE4D8";
 
-      // Center Brand Logo
       try {
         const logoPath = path.join(process.cwd(), "public/TaybeenLogo.png");
         doc.image(logoPath, 227, 40, { width: 140 });
@@ -73,7 +71,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         doc.moveDown(1);
       }
 
-      // Invoice Heading
       doc
         .font("Helvetica-Bold")
         .fontSize(18)
@@ -81,7 +78,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         .text("INVOICE", { align: "center", characterSpacing: 2 });
       doc.moveDown(1.5);
 
-      // Meta Data Row (ID and Date side-by-side)
       const metaY = doc.y;
       doc
         .font("Helvetica-Bold")
@@ -97,7 +93,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         day: "numeric",
       });
 
-      // Avoid date overlapping by dynamically calculating label and date text widths in Helvetica
       const dateLabel = "Date: ";
       doc.font("Helvetica-Bold").fontSize(10).fillColor(secondaryColor);
       const labelWidth = doc.widthOfString(dateLabel);
@@ -106,21 +101,19 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
       const dateWidth = doc.widthOfString(formattedDate);
 
       const totalWidth = labelWidth + dateWidth;
-      const startX = 555 - totalWidth; // right align relative to 40pt margin (595 - 40 = 555)
+      const startX = 555 - totalWidth;
 
       doc.font("Helvetica-Bold").text(dateLabel, startX, metaY);
       doc.font("Helvetica").text(formattedDate, startX + labelWidth, metaY);
 
       doc.moveDown(0.8);
-      // Divider
+
       doc.moveTo(40, doc.y).lineTo(555, doc.y).strokeColor(borderColor).lineWidth(1).stroke();
       doc.moveDown(1.5);
 
-      // Addresses Columns (Bill To & Ship To side-by-side)
       const addressY = doc.y;
       const colWidth = 240;
 
-      // Bill To (Billing Address)
       const billing = order.billingAddress || order.shippingAddress;
       doc
         .font("Helvetica-Bold")
@@ -140,7 +133,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         doc.text(billPhone, 40, doc.y, { width: colWidth });
       }
 
-      // Ship To (Shipping Address)
       const shipping = order.shippingAddress;
       doc
         .font("Helvetica-Bold")
@@ -159,7 +151,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
 
       doc.moveDown(2.2);
 
-      // Payment Details (Method & Status side-by-side)
       const paymentY = doc.y;
       doc
         .font("Helvetica-Bold")
@@ -182,7 +173,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
 
       doc.moveDown(1.5);
 
-      // Render Table Header
       const tableY = doc.y;
       doc.rect(40, tableY, 515, 20).fill(tableHeaderBg);
 
@@ -192,7 +182,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
       doc.text("Unit Price", 368, tableY + 5, { width: 80, align: "right" });
       doc.text("Total", 468, tableY + 5, { width: 80, align: "right" });
 
-      // Render Table Rows
       let currentY = tableY + 20;
       doc.font("Helvetica").fontSize(9).fillColor(secondaryColor);
 
@@ -203,7 +192,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
           currentY = 40;
         }
 
-        // Row divider
         doc
           .moveTo(40, currentY + 20)
           .lineTo(555, currentY + 20)
@@ -222,7 +210,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         currentY += 20;
       }
 
-      // Summary section (subtotal, shipping, tax, discounts, total)
       if (currentY > 640) {
         doc.addPage();
         currentY = 40;
@@ -232,7 +219,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
       const valueX = 468;
       const valueWidth = 80;
 
-      // Subtotal
       doc
         .font("Helvetica")
         .fillColor(mutedColor)
@@ -244,7 +230,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
           align: "right",
         });
 
-      // Shipping
       doc
         .font("Helvetica")
         .fillColor(mutedColor)
@@ -255,7 +240,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         .fillColor(shipCost === 0 ? primaryColor : secondaryColor)
         .text(shippingText, valueX, doc.y - 10, { width: valueWidth, align: "right" });
 
-      // Tax
       doc
         .font("Helvetica")
         .fillColor(mutedColor)
@@ -265,7 +249,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         align: "right",
       });
 
-      // Coupon Discount (if any)
       if (order.discount && order.discount > 0) {
         doc
           .font("Helvetica")
@@ -277,7 +260,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         });
       }
 
-      // Total separator line
       const totalBorderY = doc.y + 8;
       doc
         .moveTo(summaryX, totalBorderY)
@@ -286,7 +268,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         .lineWidth(1)
         .stroke();
 
-      // Grand Total
       doc
         .font("Helvetica-Bold")
         .fontSize(11)
@@ -297,7 +278,6 @@ export function generateInvoicePdf(order: InvoiceOrder): Promise<Buffer> {
         align: "right",
       });
 
-      // Footer
       const footerY = doc.y + 45;
       doc.moveTo(40, footerY).lineTo(555, footerY).strokeColor(borderColor).lineWidth(0.5).stroke();
 

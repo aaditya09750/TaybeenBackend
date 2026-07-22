@@ -107,7 +107,6 @@ export class PaymentsService {
     order.paymentStatus = PaymentStatus.Captured;
     order.status = OrderStatus.Processing;
 
-    // Fetch and map exact payment method from Razorpay
     let paymentMethod: PaymentMethod = order.paymentMethod;
     try {
       const paymentDetails = await this.razorpayService.fetchPaymentDetails(paymentId);
@@ -135,7 +134,6 @@ export class PaymentsService {
     order.paymentMethod = paymentMethod;
     await order.save();
 
-    // Trigger Coupon Usage & Affiliate Credits post-capture
     if (order.couponCode) {
       try {
         const validation = await this.couponsService.validate({
@@ -153,7 +151,6 @@ export class PaymentsService {
       }
     }
 
-    // Trigger customer and admin emails post-capture
     this.mailService
       .sendOrderConfirmationEmail(
         order.customerEmail,

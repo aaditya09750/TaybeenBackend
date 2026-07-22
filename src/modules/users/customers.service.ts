@@ -56,7 +56,6 @@ export class CustomersService {
       });
     }
 
-    // Send welcome email asynchronously
     this.mailService.sendWelcomeEmail(email, name).catch((err) => {
       console.error(`Failed to send welcome email to ${email}:`, err);
     });

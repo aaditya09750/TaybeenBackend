@@ -45,7 +45,6 @@ export class AdminSeederService implements OnApplicationBootstrap {
       const adminName =
         this.configService.get<string>("SEED_ADMIN_NAME")?.trim() || "Taybeen Admin";
 
-      // Seed SuperAdmin
       const superAdminPasswordHash = await hashValue(superAdminPassword);
       await this.userModel.create({
         name: superAdminName,
@@ -57,7 +56,6 @@ export class AdminSeederService implements OnApplicationBootstrap {
       });
       this.logger.log(`Auto-seeded SuperAdmin: ${superAdminEmail}`);
 
-      // Seed Admin
       const adminPasswordHash = await hashValue(adminPassword);
       await this.userModel.create({
         name: adminName,

@@ -1,21 +1,21 @@
-<!-- markdownlint-disable MD013 MD033 -->
-
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [0.1.1] - 2026-07-22
 
-### Added
-- Expanded the [API Reference](docs/API.md) to exhaustively cover Reviews, Affiliates, Customizations, Notifications, Invoices, Media, Health, Dashboard modules, and missing Auth endpoints.
-- Re-structured the [Architecture Guide](ARCHITECTURE.md) with comprehensive pipelines descriptions, sequence workflows, exception hooks, and Mongoose database model relationships.
-- Updated the [Developer setup guide](docs/SETUP.md) and environment variables configurations database seeding options.
-- Refined workspace guidelines in [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) onboarding.
-- Moved implemented JWT validation pipelines and signature verification requirements to active baselines in [SECURITY.md](SECURITY.md).
+### Changed
+
+- **Documentation Synchronization**: Synchronized all repository documentation files with lead developer credit (Aaditya Gunjal, `aadigunjal0975@gmail.com`) and production endpoint URLs (`https://api.taybeen.com/api/v1`, `https://taybeen.com/`, `https://admin.taybeen.com/`).
 
 ---
 

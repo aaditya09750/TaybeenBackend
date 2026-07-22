@@ -26,7 +26,6 @@ export const getOrderConfirmationTemplate = (
   );
   const footer = getBrandFooter({ type: "standard", frontendUrl });
 
-  // Track order CTA button
   const button = renderButton({
     text: "View Your Order",
     link: `${frontendUrl}/my-account`,

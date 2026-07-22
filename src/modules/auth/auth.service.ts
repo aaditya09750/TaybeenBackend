@@ -129,18 +129,14 @@ export class AuthService {
         );
       }
 
-      // Generate a secure random token (64 hex characters)
       const token = crypto.randomBytes(32).toString("hex");
 
-      // Hash the token to save securely in the DB
       const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
-      // Set token expiration (1 hour from now)
       user.passwordResetToken = hashedToken;
       user.passwordResetExpires = new Date(Date.now() + 3600000);
       await user.save();
 
-      // Retrieve first origin configured in CORS_ORIGINS as frontend URL
       const frontendUrl =
         this.configService.get<string[]>("app.corsOrigins")?.[0] ?? "http://localhost:3000";
 
@@ -148,7 +144,6 @@ export class AuthService {
         email
       )}`;
 
-      // Dispatch the password reset email asynchronously
       this.mailService.sendPasswordResetEmail(email, user.name, resetLink).catch((err) => {
         this.logger.error(`Failed to send password reset email to ${email}:`, err);
       });
@@ -177,18 +172,15 @@ export class AuthService {
       throw new BadRequestException("Invalid or expired password reset token");
     }
 
-    // Verify token expiration
     if (user.passwordResetExpires.getTime() < Date.now()) {
       throw new BadRequestException("Invalid or expired password reset token");
     }
 
-    // Compare token hash
     const hashedToken = crypto.createHash("sha256").update(dto.token).digest("hex");
     if (user.passwordResetToken !== hashedToken) {
       throw new BadRequestException("Invalid or expired password reset token");
     }
 
-    // Update password
     user.passwordHash = await hashValue(dto.password);
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;
@@ -246,14 +238,12 @@ export class AuthService {
   }): Promise<AuthResponseDto> {
     const email = googleUser.email.toLowerCase();
 
-    // First try to find user by googleId or email with Customer audience
     let user = await this.userModel.findOne({
       $or: [{ googleId: googleUser.googleId }, { email }],
       audience: AuthAudience.Customer,
     });
 
     if (!user) {
-      // Create new customer
       user = await this.userModel.create({
         googleId: googleUser.googleId,
         name: googleUser.name,

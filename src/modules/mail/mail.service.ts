@@ -37,7 +37,6 @@ export class MailService {
     const user = this.configService.get<string>(`${MAIL_CONFIG_KEY}.user`);
     const pass = this.configService.get<string>(`${MAIL_CONFIG_KEY}.pass`);
 
-    // Only establish auth config if credentials are set
     const auth = user && pass ? { user, pass } : undefined;
 
     this.transporter = nodemailer.createTransport({

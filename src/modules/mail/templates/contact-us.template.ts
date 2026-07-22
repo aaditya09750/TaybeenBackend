@@ -31,7 +31,6 @@ export const getContactUsTemplate = ({
   );
   const footer = getBrandFooter({ type: "standard", frontendUrl });
 
-  // Escape HTML or format the message line breaks
   const formattedMessage = message.replace(/\n/g, "<br/>");
 
   return `${header}

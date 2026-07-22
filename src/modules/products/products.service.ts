@@ -39,9 +39,7 @@ export class ProductsService {
     if (query.type === "vendor") {
       filter.isVendorProduct = true;
     } else if (query.type === "all") {
-      // return both, do not restrict by isVendorProduct
     } else {
-      // default to admin-created products (isVendorProduct is false or not present)
       filter.isVendorProduct = { $ne: true };
     }
 
@@ -169,7 +167,6 @@ export class ProductsService {
         gstPercent: dto.gstPercent ?? 0,
       });
 
-      // Dispatch newsletter announcement emails asynchronously
       const frontendUrl =
         this.configService.get<string[]>("app.corsOrigins")?.[0] ?? "http://localhost:3000";
 
@@ -248,7 +245,6 @@ export class ProductsService {
 
     await product.save();
 
-    // Trigger offer email if a discount is applied or modified and is greater than 0
     if (dto.discount !== undefined && dto.discount > 0 && dto.discount !== oldDiscount) {
       const frontendUrl =
         this.configService.get<string[]>("app.corsOrigins")?.[0] ?? "http://localhost:3000";

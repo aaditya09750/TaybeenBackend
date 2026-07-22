@@ -96,9 +96,7 @@ export class AuthController {
   @UseGuards(GoogleAuthGuard)
   @Get("google")
   @ApiOperation({ summary: "Google OAuth redirect" })
-  async googleAuth() {
-    // Handled by passport: initiates redirect to Google
-  }
+  async googleAuth() {}
 
   @Public()
   @UseGuards(GoogleAuthGuard)
@@ -118,7 +116,6 @@ export class AuthController {
       avatarUrl: googleUser.picture,
     });
 
-    // Redirect back to the frontend storefront URL (the first CORS origin)
     const frontendUrl =
       this.configService.get<string[]>("app.corsOrigins")?.[0] ?? "http://localhost:3000";
 

@@ -2,6 +2,11 @@
 
 This document maps all NestJS HTTP controllers, routing endpoints, authentication boundaries, and request/response specifications for the Taybeen Backend API.
 
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
+
 ---
 
 ## 1. Global API Architecture & Conventions
@@ -205,5 +210,5 @@ Provides business metrics and sales analytics.
 
 For complete request schemas, parameters, and interactive testing capabilities:
 1. Start the dev server locally: `pnpm start:dev`
-2. Open your browser and navigate to: `http://localhost:5000/docs`
+2. Open your browser and navigate to: `http://localhost:5000/docs` (or `https://api.taybeen.com/docs` in production).
 

@@ -1,8 +1,11 @@
-<!-- markdownlint-disable MD013 MD033 -->
-
 # Contributing Guidelines
 
 Thank you for contributing to the Taybeen Backend API! To maintain code quality, prevent regressions, and ensure a streamlined development lifecycle, please adhere to the following guidelines.
+
+- **Lead Developer & Maintainer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
 
 ---
 

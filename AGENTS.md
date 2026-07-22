@@ -2,6 +2,11 @@
 
 This document serves as an onboarding guide for human developers and AI coding agents to navigate, build, and extend the Taybeen Backend API codebase.
 
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
+
 ---
 
 ## 1. Project Map & Directory Index

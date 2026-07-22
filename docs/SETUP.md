@@ -1,8 +1,11 @@
-<!-- markdownlint-disable MD013 MD033 -->
-
 # Local Development Setup Guide
 
 This guide provides instructions to bootstrap and configure the local development environment for the Taybeen Backend API.
+
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront Application**: <https://taybeen.com/>
+- **Production Admin Management Portal**: <https://admin.taybeen.com/>
 
 ---
 
@@ -64,9 +67,9 @@ pnpm start:dev
 ```
 
 Once successfully started, the local service endpoints will be exposed at:
-- **API Base Path**: `http://localhost:5000/api/v1`
-- **Health Gateway**: `http://localhost:5000/api/v1/health`
-- **Interactive Swagger Docs**: `http://localhost:5000/docs`
+- **API Base Path**: `http://localhost:5000/api/v1` (Production: `https://api.taybeen.com/api/v1`)
+- **Health Gateway**: `http://localhost:5000/api/v1/health` (Production: `https://api.taybeen.com/api/v1/health`)
+- **Interactive Swagger Docs**: `http://localhost:5000/docs` (Production: `https://api.taybeen.com/docs`)
 
 ---
 

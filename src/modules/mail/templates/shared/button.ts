@@ -9,8 +9,6 @@ export function renderButton(options: ButtonOptions): string {
   const align = options.align ?? "center";
   const type = options.type ?? "brown";
 
-  // Brown: #5A3E2B, Green (light): #768C3A or dark green: #4A5E28.
-  // The offer uses green (#768C3A/olive) and reset password uses brown (#5A3E2B).
   const bgColor = type === "brown" ? "#5A3E2B" : "#768C3A";
 
   return `

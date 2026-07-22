@@ -82,7 +82,6 @@ export class CategoriesService {
       throw new BusinessException("Cannot delete default 'Others' category");
     }
 
-    // Ensure default "Others" category exists
     let defaultCategory = await this.categoryModel.findOne({
       name: { $regex: new RegExp("^others$", "i") },
     });
@@ -97,13 +96,11 @@ export class CategoriesService {
       });
     }
 
-    // Re-associate products: update any matching product category to "Others"
     await this.productModel.updateMany(
       { category: { $regex: new RegExp("^" + this.escapeRegExp(category.name) + "$", "i") } },
       { category: defaultCategory.name }
     );
 
-    // Hard delete the category
     await this.categoryModel.deleteOne({ _id: category._id });
 
     return mapCategoryResponse(category);

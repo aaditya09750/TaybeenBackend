@@ -1,14 +1,8 @@
-/**
- * Formatting utility for currency in INR
- */
 export function formatCurrency(amount: number): string {
   if (amount === 0) return "Free";
   return `₹${Math.round(amount).toLocaleString("en-IN")}`;
 }
 
-/**
- * Helper to safely format address object to lines of string
- */
 export function formatAddress(address: {
   addressLine1: string;
   addressLine2?: string;

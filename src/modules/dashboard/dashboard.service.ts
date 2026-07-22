@@ -61,7 +61,6 @@ export class DashboardService {
       periodLabel = "last year";
       subtextLabel = "this year";
     } else {
-      // Default: "Monthly"
       currentStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
       currentEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
 
@@ -71,8 +70,6 @@ export class DashboardService {
       subtextLabel = "this month";
     }
 
-    // 1. KPI Calculations
-    // 1.1 Total Income
     const currentOrders = await this.orderModel.find({
       status: { $ne: OrderStatus.Cancelled },
       createdAt: { $gte: currentStart, $lte: currentEnd },
@@ -129,7 +126,6 @@ export class DashboardService {
     const revTrendPercent =
       prevRevenue >= 1 ? (revDiff / prevRevenue) * 100 : currentRevenue > 0 ? 100 : 0;
 
-    // 1.2 Customers
     const totalCustomers = await this.userModel.countDocuments({
       audience: AuthAudience.Customer,
     });
@@ -150,7 +146,6 @@ export class DashboardService {
           ? 100
           : 0;
 
-    // 1.3 Total Orders
     const totalOrdersCount = await this.orderModel.countDocuments({
       createdAt: { $gte: currentStart, $lte: currentEnd },
     });
@@ -165,14 +160,12 @@ export class DashboardService {
           ? 100
           : 0;
 
-    // 1.4 Products Listed
     const totalProductsCount = await this.productModel.countDocuments({ isActive: true });
     const lowStockCount = await this.productModel.countDocuments({
       isActive: true,
       $expr: { $lte: ["$stock", "$lowStockThreshold"] },
     });
 
-    // 2. Chart Data Generation
     let chartData: { month: string; amount: number }[] = [];
 
     if (preset === "Today") {
@@ -232,7 +225,6 @@ export class DashboardService {
         return { month: label, amount: Math.round(amount * 100) / 100 };
       });
     } else {
-      // Default: "Monthly"
       const labels = ["Week 1", "Week 2", "Week 3", "Week 4"];
       chartData = labels.map((label, index) => {
         const startDay = index * 7 + 1;
@@ -247,7 +239,6 @@ export class DashboardService {
       });
     }
 
-    // 3. Best Sellers Aggregation
     const bestSellersAgg = await this.orderModel.aggregate([
       {
         $match: {
@@ -298,7 +289,6 @@ export class DashboardService {
       };
     });
 
-    // 4. Overview Alerts count
     const pendingReviewsCount = await this.reviewModel.countDocuments({
       status: ReviewStatus.Pending,
     });
@@ -340,7 +330,6 @@ export class DashboardService {
       },
     ];
 
-    // Format KPIs
     const formatCurrency = (val: number) => {
       return `₹${val.toLocaleString("en-IN")}`;
     };

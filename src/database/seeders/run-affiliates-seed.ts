@@ -11,20 +11,16 @@ import { Order, OrderSchema } from "../../modules/orders/schemas/order.schema";
 
 config();
 
-// Helper to calculate previous calendar week dates relative to today
 const getPreviousCalendarWeekDays = () => {
   const today = new Date();
-  const dayOfWeek = today.getDay(); // 0 is Sunday, 6 is Saturday
+  const dayOfWeek = today.getDay();
 
-  // Previous week's Sunday
   const prevSunday = new Date(today);
   prevSunday.setDate(today.getDate() - dayOfWeek - 7);
 
-  // Previous week's Saturday
   const prevSaturday = new Date(today);
   prevSaturday.setDate(today.getDate() - dayOfWeek - 1);
 
-  // Generate intermediate dates
   const dates: Date[] = [];
   const start = new Date(prevSunday);
   while (start <= prevSaturday) {
@@ -50,17 +46,14 @@ async function run(): Promise<void> {
   const CouponModel = mongoose.models[Coupon.name] || mongoose.model(Coupon.name, CouponSchema);
   const OrderModel = mongoose.models[Order.name] || mongoose.model(Order.name, OrderSchema);
 
-  // 1. Clear existing affiliate and coupon records to keep database clean
   await AffiliateModel.deleteMany({});
   await CouponModel.deleteMany({ affiliateId: { $exists: true } });
 
-  // Clear any orders matching seeded coupon codes to start fresh
   const seededCouponCodes = ["MARYAM10", "MUSTAKIM15", "TEST1", "M15", "TEST128", "EXPIRED10"];
   await OrderModel.deleteMany({ couponCode: { $in: seededCouponCodes } });
 
   console.log("Cleared existing affiliate, coupon, and related orders records.");
 
-  // 2. Create Affiliate Partners
   const affiliatesData = [
     {
       name: "Maryam Ali",
@@ -168,7 +161,6 @@ async function run(): Promise<void> {
   const affiliates = await AffiliateModel.create(affiliatesData);
   console.log(`Seeded ${affiliates.length} Affiliate Partners.`);
 
-  // 3. Create Coupons associated with approved affiliates
   const couponsData = [];
   for (const aff of affiliates) {
     if (aff.status === AffiliateStatus.Approved && aff.couponCode !== "Not generated") {
@@ -190,16 +182,9 @@ async function run(): Promise<void> {
   const coupons = await CouponModel.create(couponsData);
   console.log(`Seeded ${coupons.length} Active Coupon Documents.`);
 
-  // 4. Seed Orders containing coupon codes
-  // We want to seed:
-  // - 43 orders for MARYAM10 in the previous calendar week to test the user's specific screenshot: "Orders from 03-09 May 2026: 43. total sales: 28,400. 39 pending, 4 paid."
-  // - A few orders for other active codes spread inside and outside the previous calendar week.
   const { prevSunday, prevSaturday, dates } = getPreviousCalendarWeekDays();
   const ordersData = [];
 
-  // Generate 43 orders for MARYAM10 inside the previous calendar week
-  // Total sales target is ~₹28,400. Average amount = ~₹660.
-  // 39 should be Pending, 4 should be Paid.
   const customerNames = [
     "Riya Shah",
     "Umar Khan",
@@ -218,13 +203,13 @@ async function run(): Promise<void> {
   ];
 
   for (let i = 0; i < 43; i++) {
-    const isPaid = i < 4; // First 4 are Paid, remaining 39 are Pending
-    // Distribute dates evenly across the previous week's dates
+    const isPaid = i < 4;
+
     const dateIdx = i % dates.length;
     const orderDate = new Date(dates[dateIdx]);
     orderDate.setHours(10 + (i % 8), 15 + ((i * 7) % 45), 0, 0);
 
-    const amount = 500 + ((i * 35) % 300); // Vary between ₹500 and ₹800
+    const amount = 500 + ((i * 35) % 300);
     const hexId = `ORD-10${231 + i}`;
 
     ordersData.push({
@@ -268,7 +253,6 @@ async function run(): Promise<void> {
     });
   }
 
-  // Seed 1 order for TEST1
   ordersData.push({
     hexId: "ORD-10901",
     customerName: "Riya Shah",
@@ -309,7 +293,6 @@ async function run(): Promise<void> {
     },
   });
 
-  // Seed 3 orders for TEST128 (outside the date filter - 2 weeks ago)
   const twoWeeksAgo = new Date();
   twoWeeksAgo.setDate(today.getDate() - 15);
   for (let i = 0; i < 3; i++) {
@@ -357,8 +340,6 @@ async function run(): Promise<void> {
   const orders = await OrderModel.create(ordersData);
   console.log(`Seeded ${orders.length} Order Records (matching calendar filters).`);
 
-  // 5. Update affiliates' salesAmount / ordersCount / totalCommission metrics static caches
-  // for backwards compatibility or display
   for (const aff of affiliates) {
     const codes = [aff.couponCode, aff.expiredCouponCode].filter(
       (c) => c && c !== "Not generated" && c !== "-"

@@ -29,11 +29,9 @@ async function run() {
     console.log(`  userId (val): ${o.userId}`);
     console.log(`  userId type: ${userIdType}, isObjectId: ${isObjectId}`);
 
-    // Test querying by string
     const byString = await OrderModel.find({ userId: String(o.userId) });
     console.log(`  Match by string: ${byString.length} orders found`);
 
-    // Test querying by ObjectId
     try {
       const byObjectId = await OrderModel.find({
         userId: new mongoose.Types.ObjectId(String(o.userId)),

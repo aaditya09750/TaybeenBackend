@@ -22,13 +22,11 @@ export class VendorsService {
 
     const totalVendors = await this.vendorModel.countDocuments({ isActive: true });
 
-    // Count vendors joined this month
     const newThisMonth = await this.vendorModel.countDocuments({
       isActive: true,
       joinedDate: { $gte: startOfMonth },
     });
 
-    // Count distinct products supplied by active vendors
     const vendors = await this.vendorModel.find({ isActive: true });
     const productIdsSet = new Set<string>();
     vendors.forEach((v) => {
@@ -36,7 +34,6 @@ export class VendorsService {
     });
     const totalProducts = productIdsSet.size;
 
-    // Count low stock products in the catalog
     const lowStockProducts = await this.productModel.countDocuments({
       isActive: true,
       $expr: { $lte: ["$stock", "$lowStockThreshold"] },
@@ -70,7 +67,6 @@ export class VendorsService {
       .skip(skip)
       .limit(limit);
 
-    // Fetch product names for all suppliedProductIds in the result set
     const allProductIds = Array.from(
       new Set(data.flatMap((v) => v.suppliedProductIds || []).filter(Boolean))
     );
@@ -114,13 +110,11 @@ export class VendorsService {
   }
 
   async createVendor(dto: CreateVendorDto): Promise<VendorDocument> {
-    // Check email uniqueness
     const existing = await this.vendorModel.findOne({ email: dto.email.toLowerCase().trim() });
     if (existing) {
       if (existing.isActive) {
         throw new BadRequestException("Vendor with this email already exists");
       } else {
-        // Reactivate soft-deleted vendor
         existing.isActive = true;
         existing.name = dto.name;
         existing.phone = dto.phone;
@@ -248,7 +242,6 @@ export class VendorsService {
       totalQuantity += item.quantity;
       suppliedProductIdsSet.add(item.productId);
 
-      // Push formatting details
       itemsWithNames.push({
         productId: item.productId,
         variantId: item.variantId,
@@ -259,14 +252,12 @@ export class VendorsService {
         receivedOn: new Date(item.receivedOn),
       });
 
-      // Synchronize/Update Product inventory stock & costPrice
       product.stock += item.quantity;
-      product.costPrice = item.price; // Update catalog cost price with last received purchase price
+      product.costPrice = item.price;
       product.status = resolveProductStatus(product.stock, product.lowStockThreshold);
       await product.save();
     }
 
-    // Create the transaction record
     const transaction = new this.stockTransactionModel({
       vendorId,
       items: itemsWithNames,
@@ -276,7 +267,6 @@ export class VendorsService {
 
     await transaction.save();
 
-    // Update Vendor stats & supplied product array
     vendor.totalPurchaseValue += totalAmount;
     vendor.totalStockReceived += totalQuantity;
     vendor.suppliedProductIds = Array.from(suppliedProductIdsSet);

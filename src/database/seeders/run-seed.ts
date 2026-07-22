@@ -17,7 +17,7 @@ async function run(): Promise<void> {
   await mongoose.connect(uri, { dbName });
 
   const UserModel = mongoose.models[User.name] || mongoose.model(User.name, UserSchema);
-  // Clear all existing administrators before seeding to ensure a clean state
+
   await UserModel.deleteMany({ audience: AuthAudience.Admin });
 
   await seedAdminUser({

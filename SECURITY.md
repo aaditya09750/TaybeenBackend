@@ -1,8 +1,13 @@
-<!-- markdownlint-disable MD013 MD033 -->
-
 # Security Policy
 
 This document outlines the security policies, baseline standards, and vulnerability reporting procedures for the Taybeen Backend API.
+
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
+
+---
 
 ## Supported Versions
 
@@ -44,7 +49,7 @@ The Taybeen Backend incorporates a robust security posture across all operationa
 
 If you discover a security vulnerability, please do not disclose it publicly. Follow our responsible disclosure process:
 
-1. **Submit Report**: Email a detailed description, reproduction steps, and potential impacts to **security@taybeen.com**.
+1. **Submit Report**: Email a detailed description, reproduction steps, and potential impacts to Lead Developer Aaditya Gunjal at **aadigunjal0975@gmail.com** or **security@taybeen.com**.
 2. **Acknowledgment**: Our team will acknowledge receipt of the report within **48 hours**.
 3. **Remediation**: We aim to resolve and deploy patches for verified vulnerabilities within **7 days**.
 

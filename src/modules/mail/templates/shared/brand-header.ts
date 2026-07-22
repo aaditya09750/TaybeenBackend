@@ -1,9 +1,9 @@
 import { getAssetUrl } from "./assets";
 
 interface BrandHeaderOptions {
-  bgColor?: string; // e.g. '#FDFAF3' or '#FFFFFF'
-  title?: string; // e.g. 'INVOICE'
-  titleColor?: string; // e.g. '#4A5E28'
+  bgColor?: string;
+  title?: string;
+  titleColor?: string;
   showDecorativeBranch?: boolean;
 }
 
@@ -19,7 +19,6 @@ export function getBrandHeader(
   const logoUrl = getAssetUrl(backendUrl, "logo");
   const branchUrl = getAssetUrl(backendUrl, "decorBranch");
 
-  // Dynamic background image for promotional/offer decorative branch if enabled
   const containerBgStyle = options.showDecorativeBranch
     ? `background-image: url('${branchUrl}'); background-position: right top; background-repeat: no-repeat; background-size: 200px auto;`
     : "";

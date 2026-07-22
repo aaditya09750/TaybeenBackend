@@ -16,6 +16,11 @@ Shared NestJS backend for the Taybeen e-commerce ecosystem — powers both the *
 
 Taybeen Backend is the central NestJS API service powering the Taybeen Premium Dates & Gifts Platform. It integrates MongoDB/Mongoose for data storage, JWT/Passport for administrative and customer authentication, and third-party APIs (Razorpay checkout, Cloudinary media, and SMTP transactional mail services).
 
+- **Lead Developer**: Aaditya Gunjal ([aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com))
+- **Production API Base Endpoint**: <https://api.taybeen.com/api/v1>
+- **Production Storefront**: <https://taybeen.com/>
+- **Production Admin Portal**: <https://admin.taybeen.com/>
+
 For repository architecture, onboarding, and contribution guidelines, see the repository documentation:
 - **[System Architecture](ARCHITECTURE.md)**: Conceptual data models, request lifecycles, and system context diagrams.
 - **[Developer Onboarding Guide (AGENTS.md)](AGENTS.md)**: Navigation hotspots, build commands, and conventions.
@@ -106,11 +111,11 @@ pnpm start:dev
 
 ### Verification Endpoints
 
-| Endpoint | Target URL |
-| :--- | :--- |
-| **API Root** | `http://localhost:5000/api/v1` |
-| **Health Check** | `http://localhost:5000/api/v1/health` |
-| **Swagger Docs** | `http://localhost:5000/docs` |
+| Endpoint | Development Target URL | Production Target URL |
+| :--- | :--- | :--- |
+| **API Root** | `http://localhost:5000/api/v1` | `https://api.taybeen.com/api/v1` |
+| **Health Check** | `http://localhost:5000/api/v1/health` | `https://api.taybeen.com/api/v1/health` |
+| **Swagger Docs** | `http://localhost:5000/docs` | `https://api.taybeen.com/docs` |
 
 ---
 
@@ -164,6 +169,17 @@ pnpm start:dev
 - Storefront banners customizations (Hero, Stories, Offers, Delivery sections).
 - Moderated review ratings update pipeline.
 - Administrative notifications drawer alerts.
+
+---
+
+## Developer & Maintainer
+
+- **Developer**: Aaditya Gunjal
+- **Email**: [aadigunjal0975@gmail.com](mailto:aadigunjal0975@gmail.com)
+- **Live System Services**:
+  - **Backend API Service**: <https://api.taybeen.com/api/v1>
+  - **Storefront Application**: <https://taybeen.com/>
+  - **Admin Management Portal**: <https://admin.taybeen.com/>
 
 ---
 
