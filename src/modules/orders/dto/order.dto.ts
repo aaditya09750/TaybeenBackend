@@ -108,6 +108,11 @@ export class OrderQueryDto extends FilterQueryDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  category?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
   payoutEndDate?: string;
 }
 

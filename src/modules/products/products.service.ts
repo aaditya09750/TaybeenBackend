@@ -34,7 +34,7 @@ export class ProductsService {
     const limit = query.limit ?? 20;
     const skip = (page - 1) * limit;
 
-    const filter: FilterQuery<ProductDocument> = isAdmin ? {} : { isActive: true };
+    const filter: FilterQuery<ProductDocument> = { isActive: true };
 
     if (query.type === "vendor") {
       filter.isVendorProduct = true;

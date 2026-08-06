@@ -112,7 +112,7 @@ export class DashboardService {
           const adminProfitP = profitMap.get(item.productId.toString()) ?? 0;
           if (adminProfitP > 0) {
             const itemTotal = (item.price ?? 0) * (item.quantity ?? 0);
-            profit += itemTotal * (adminProfitP / (100 + adminProfitP));
+            profit += (itemTotal * adminProfitP) / 100;
           }
         }
       });

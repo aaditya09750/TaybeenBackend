@@ -126,7 +126,9 @@ export class AffiliatesService {
       affiliate.expiredCouponExpiryDate = affiliate.couponExpiryDate;
     }
 
-    const expiryDate = dto.expiryDate ? new Date(dto.expiryDate) : undefined;
+    const expiryDate = dto.expiryDate
+      ? new Date(new Date(dto.expiryDate).setHours(23, 59, 59, 999))
+      : undefined;
     const coupon = await this.couponModel.create({
       code,
       discountType,

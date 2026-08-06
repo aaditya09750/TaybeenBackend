@@ -21,16 +21,8 @@ export class CategoriesService {
       return categories.map(mapCategoryResponse);
     }
 
-    const activeCategoryNames = await this.productModel.distinct("category", { isActive: true });
-    const lowerActiveNames = activeCategoryNames.map((name: string) => name.toLowerCase());
-
     const categories = await this.categoryModel.find({ isActive: true }).sort({ name: 1 });
-
-    const filteredCategories = categories.filter((cat) =>
-      lowerActiveNames.includes(cat.name.toLowerCase())
-    );
-
-    return filteredCategories.map(mapCategoryResponse);
+    return categories.map(mapCategoryResponse);
   }
 
   async create(dto: CreateCategoryDto) {

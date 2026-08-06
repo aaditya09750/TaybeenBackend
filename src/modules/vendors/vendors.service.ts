@@ -27,12 +27,8 @@ export class VendorsService {
       joinedDate: { $gte: startOfMonth },
     });
 
-    const vendors = await this.vendorModel.find({ isActive: true });
-    const productIdsSet = new Set<string>();
-    vendors.forEach((v) => {
-      v.suppliedProductIds?.forEach((id) => productIdsSet.add(id));
-    });
-    const totalProducts = productIdsSet.size;
+    const productIds = await this.vendorModel.distinct("suppliedProductIds", { isActive: true });
+    const totalProducts = productIds.filter(Boolean).length;
 
     const lowStockProducts = await this.productModel.countDocuments({
       isActive: true,
@@ -232,7 +228,7 @@ export class VendorsService {
         throw new BadRequestException(`Invalid product ID: ${item.productId}`);
       }
 
-      const product = await this.productModel.findOne({ _id: item.productId, isActive: true });
+      const product = await this.productModel.findById(item.productId);
       if (!product) {
         throw new NotFoundException(`Product not found with ID ${item.productId}`);
       }

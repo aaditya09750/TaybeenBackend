@@ -203,7 +203,7 @@ export class CustomersService {
           const adminProfitP = profitMap.get(item.productId.toString()) ?? 0;
           if (adminProfitP > 0) {
             const itemTotal = (item.price ?? 0) * (item.quantity ?? 0);
-            totalProfit += itemTotal * (adminProfitP / (100 + adminProfitP));
+            totalProfit += (itemTotal * adminProfitP) / 100;
           }
         }
       });

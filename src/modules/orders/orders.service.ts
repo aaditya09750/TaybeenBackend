@@ -115,6 +115,18 @@ export class OrdersService {
 
     if (query.status) filter.status = query.status;
     if (query.paymentMethod) filter.paymentMethod = query.paymentMethod;
+    if (query.category && query.category !== "All") {
+      const productsInCategory = await this.productModel.find(
+        { category: new RegExp(`^${query.category.trim()}$`, "i") },
+        "_id name"
+      );
+      const productNames = new Set(productsInCategory.map((p) => p.name.toLowerCase().trim()));
+      const productIds = new Set(productsInCategory.map((p) => p.id.toString()));
+      filter.$or = [
+        { "items.productId": { $in: Array.from(productIds) } },
+        { "items.name": { $in: Array.from(productNames) } },
+      ];
+    }
     if (query.priceRange) {
       if (query.priceRange === "under500") {
         filter.total = { $lt: 500 };
